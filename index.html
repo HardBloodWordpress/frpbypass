@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRP Bypass Tools</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+        
+        .container {
+            background: #1f2937;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid #30363d;
+        }
+        
+        .header {
+            margin-bottom: 25px;
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: #0d1117;
+            border: 2px solid #30363d;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo svg {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .google-logo svg {
+            fill: #4285F4;
+        }
+        
+        .android-logo svg {
+            fill: #3DDC84;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #4285F4, #3DDC84);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #8b949e;
+            font-size: 15px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .main-btn {
+            background: linear-gradient(135deg, #4285F4 0%, #3DDC84 100%);
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .main-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(66, 133, 244, 0.4);
+        }
+        
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .app-btn {
+            background: #161b22;
+            border: 1px solid #30363d;
+            color: #e6edf3;
+            padding: 15px 10px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .app-btn:hover {
+            background: #21262d;
+            border-color: #8b949e;
+            transform: translateY(-1px);
+        }
+        
+        .app-btn svg {
+            width: 28px;
+            height: 28px;
+        }
+        
+        .chrome svg { fill: #4285F4; }
+        .samsung svg { fill: #052587; }
+        .camera svg { fill: #EA4335; }
+        .play-store svg { fill: #3DDC84; }
+        
+        .info-box {
+            background: #161b22;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 13px;
+            color: #8b949e;
+            line-height: 1.4;
+            border: 1px solid #30363d;
+        }
+        
+        .warning {
+            color: #ff6b6b;
+            font-weight: 600;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .logo svg {
+                width: 32px;
+                height: 32px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .main-btn {
+                padding: 16px 20px;
+                font-size: 16px;
+            }
+            
+            .apps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo google-logo">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                    </svg>
+                </div>
+                <div class="logo android-logo">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6,18c0,0.55,0.45,1,1,1h1v3.5c0,0.83,0.67,1.5,1.5,1.5s1.5-0.67,1.5-1.5V19h2v3.5c0,0.83,0.67,1.5,1.5,1.5s1.5-0.67,1.5-1.5V19h1c0.55,0,1-0.45,1-1V8H6V18z M3.5,8C2.67,8,2,8.67,2,9.5v7c0,0.83,0.67,1.5,1.5,1.5S5,17.33,5,16.5v-7C5,8.67,4.33,8,3.5,8z M20.5,8c-0.83,0-1.5,0.67-1.5,1.5v7c0,0.83,0.67,1.5,1.5,1.5s1.5-0.67,1.5-1.5v-7C22,8.67,21.33,8,20.5,8z M15.53,2.16l1.3-1.3c0.2-0.2,0.2-0.51,0-0.71c-0.2-0.2-0.51-0.2-0.71,0l-1.48,1.48C13.85,1.23,12.95,1,12,1c-0.96,0-1.86,0.23-2.66,0.63L7.85,0.15c-0.2-0.2-0.51-0.2-0.71,0c-0.2,0.2-0.2,0.51,0,0.71l1.31,1.31C6.97,3.26,6,5.01,6,7h12C18,5.01,17.03,3.26,15.53,2.16z M10,5H9V4h1V5z M15,5h-1V4h1V5z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <h1>FRP Bypass Tools</h1>
+            <p class="subtitle">Открытие системных приложений для обхода Factory Reset Protection</p>
+        </div>
+        
+        <button class="main-btn" onclick="openSettings()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+            </svg>
+            Open Settings
+        </button>
+        
+        <div class="apps-grid">
+            <button class="app-btn chrome" onclick="openChrome()">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-1.54-.29-3.011-.818-4.364h-9.182v5.455h5.726c-.317 1.559-1.445 2.84-2.931 3.411l3.953 6.848A11.93 11.93 0 0 0 24 12c0-6.627-5.373-12-12-12-2.912 0-5.568 1.04-7.648 2.763z"/>
+                </svg>
+                Google Chrome
+            </button>
+            
+            <button class="app-btn samsung" onclick="openSamsungBrowser()">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="11" fill="#052587"/>
+                    <path d="M12 5l-6 7h4v4h4v-4h4l-6-7z" fill="white"/>
+                </svg>
+                Samsung Browser
+            </button>
+            
+            <button class="app-btn camera" onclick="openCamera()">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm11-4v14c0 1.1-.9 2-2 2H3c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2h3.17L7.95 3.34C8.17 3.12 8.5 3 8.83 3h6.34c.33 0 .66.12.88.34L16.83 5H19c1.1 0 2 .9 2 2zm-11 10c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/>
+                </svg>
+                Camera
+            </button>
+            
+            <button class="app-btn play-store" onclick="openPlayStore()">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 20.5v-17c0-.59.34-1.11.84-1.35L13.69 12l-9.85 9.85c-.5-.25-.84-.76-.84-1.35zm13.81-5.38L6.05 21.34l8.49-8.49 2.27 2.27zm3.35-4.31c.34.27.59.69.59 1.19s-.25.92-.59 1.19l-2.01 1.55-2.39-2.39 2.39-2.39 2.01 1.55zm-14.96-7.42L16.86 12 5.2 20.29l7.49-7.51-7.49-7.51z"/>
+                </svg>
+                Play Market
+            </button>
+        </div>
+        
+        <div class="info-box">
+            <p>Используйте кнопки для открытия системных приложений Android.</p>
+            <p class="warning">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff6b6b">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                </svg>
+                Только для Android устройств
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function openSettings() {
+            const intentUrl = "intent://com.android.settings/#Intent;scheme=android-app;end";
+            openApp(intentUrl, "android-app://com.android.settings/", "Настройки Android");
+        }
+        
+        function openChrome() {
+            const intentUrl = "intent://com.android.chrome/#Intent;scheme=android-app;end";
+            openApp(intentUrl, "android-app://com.android.chrome/", "Google Chrome");
+        }
+        
+        function openSamsungBrowser() {
+            const intentUrl = "intent://com.sec.android.app.sbrowser/#Intent;scheme=android-app;end";
+            openApp(intentUrl, "android-app://com.sec.android.app.sbrowser/", "Samsung Browser");
+        }
+        
+        function openCamera() {
+            const intentUrl = "intent://com.android.camera2/#Intent;scheme=android-app;end";
+            openApp(intentUrl, "android-app://com.android.camera2/", "Камера");
+        }
+        
+        function openPlayStore() {
+            const intentUrl = "intent://com.android.vending/#Intent;scheme=android-app;end";
+            openApp(intentUrl, "android-app://com.android.vending/", "Play Market");
+        }
+        
+        function openApp(intentUrl, fallbackUrl, appName) {
+            // Пытаемся открыть через Intent
+            window.location.href = intentUrl;
+            
+            // Fallback через 500мс
+            setTimeout(() => {
+                window.location.href = fallbackUrl;
+                
+                // Если и это не сработало, показываем инструкцию
+                setTimeout(() => {
+                    alert(`Не удалось открыть ${appName}.\n\nПожалуйста, откройте приложение вручную.`);
+                }, 1000);
+            }, 500);
+        }
+        
+        // Показываем инструкцию при загрузке
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                console.log("FRP Bypass Tools loaded");
+                console.log("Use buttons to open system apps");
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
